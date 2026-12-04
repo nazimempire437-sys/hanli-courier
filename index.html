@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Hanli Bzr Courier</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,sans-serif;background:#fff;color:#1A1A1A;padding-bottom:75px}
+header{background:#0B3D2E;color:#fff;padding:15px;display:flex;justify-content:space-between;align-items:center}
+header h2{font-size:21px;cursor:pointer}header p{font-size:11px;color:#E8D9A0}
+.youtube-link{display:inline-block;margin-top:4px;background:#FF0000;color:#fff!important;font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;text-decoration:none;border:0;cursor:pointer}
+.page{display:none;padding:0}.page.active{display:block}.banner{background:#0B3D2E;color:#fff;padding:18px;text-align:center;border-radius:14px;margin:12px 8px}.banner h2{font-size:20px}.banner p{font-size:13px;color:#E8D9A0}
+.title{font-size:17px;margin:10px 8px;font-weight:700}.box{background:#fff;padding:15px;border-radius:14px;margin:12px 8px;box-shadow:0 1px 8px rgba(0,0,0,.06);border:1px solid #EDE6D6}
+input,select{width:100%;padding:13px;margin:7px 0;border:1px solid #E5E7EB;border-radius:10px;font-size:15px}button{border:0;cursor:pointer;border-radius:10px;padding:12px;font-weight:600}
+.mainbtn{width:100%;background:#0B3D2E;color:#fff;margin-top:10px}.orange{background:#C9A227;color:#0B3D2E}.green{background:#0B3D2E;color:#fff}.red{background:#FEF2F2;color:#991B1B;border:1px solid #FECACA}.blue{background:#1E3A5F;color:#fff}
+.products{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:#E8E8E8;border-top:1px solid #E8E8E8}.product{background:#fff;overflow:hidden}.product img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;cursor:zoom-in}
+.product-info{padding:6px}.product-info h4{font-size:12.5px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.price{font-weight:800;font-size:15px;display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.upi-badge{font-size:10px;font-weight:800;color:#5F259F;background:#F3E8FF;padding:1px 5px;border-radius:3px}
+.view-follow-row{display:flex;align-items:center;gap:6px;margin-top:5px;flex-wrap:wrap}
+.view-follow-row span{font-size:11px;color:#555;background:#F3F4F6;padding:3px 7px;border-radius:20px;font-weight:600}
+.view-follow-row b{color:#111}
+.follow-mini{background:#0B3D2E;color:#fff!important;font-size:11px!important;font-weight:800!important;padding:4px 10px!important;border-radius:20px!important;border:0;cursor:pointer}
+.follow-mini.following{background:#E8F5E9!important;color:#0B7A3E!important;border:1px solid #BBF7D0!important}
+.follow-btn{background:#0B3D2E;color:#fff;font-size:13px;font-weight:700;padding:8px 20px;border-radius:20px}.follow-btn.following{background:#E8F5E9;color:#0B7A3E;border:1px solid #BBF7D0}
+.shop-follow-big{display:flex;justify-content:center;margin-top:10px}.sellerLink{display:block;font-size:11px;color:#0B3D2E;font-weight:700;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bottom-nav{position:fixed;bottom:0;left:0;width:100%;background:#fff;display:flex;justify-content:space-around;padding:8px 0;box-shadow:0 -2px 12px rgba(0,0,0,.08)}
+.nav-btn{background:#fff;color:#6B7280;font-size:10px;padding:5px 2px;display:flex;flex-direction:column;align-items:center;text-decoration:none}.nav-btn span{font-size:20px}.nav-btn.active{color:#0B3D2E}.msg{font-size:13px;color:#B91C1C}
+.shopHead{background:#0B3D2E;color:#fff;padding:20px;text-align:center;border-radius:14px;margin:12px 8px}
+#zoomModal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#111;z-index:9999;overflow-y:auto;padding:12px}#zoomModal.show{display:block}
+#zoomImg{width:100%;max-width:360px;max-height:42vh;object-fit:contain;border-radius:12px;display:block;margin:38px auto 8px;background:#000}
+#zoomThumbs{display:flex;gap:8px;overflow-x:auto;justify-content:center;max-width:360px;margin:0 auto}#zoomThumbs img{width:58px;height:72px;object-fit:cover;border-radius:8px;border:2px solid transparent;cursor:pointer;background:#222}#zoomThumbs img.active{border-color:#C9A227}
+#zoomName{color:#fff;font-size:15px;font-weight:700;text-align:center;padding:0 8px}#zoomPrice{color:#fff;text-align:center;margin-top:6px;font-weight:800;font-size:18px}
+#zoomWhatsApp{color:#DCF8C6;margin-top:8px;font-size:11px;font-weight:700;text-align:center}#zoomSizes{margin-top:10px;text-align:center;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.zoomClose{position:fixed;top:12px;right:12px;background:#fff;color:#000;width:36px;height:36px;border-radius:50%;font-size:18px;z-index:10001;padding:0}
+.zoomBtns{display:flex;gap:8px;margin-top:12px;justify-content:center;flex-wrap:wrap}.zoomBtns button{flex:1;min-width:130px;font-size:13px;padding:11px 8px}#zoomComm{max-width:360px;margin:10px auto 0}
+.searchBox{display:flex;gap:6px;margin:8px}.searchBox input{flex:1;margin:0}.chips{display:flex;gap:6px;overflow-x:auto;padding:0 8px 8px}.chip{white-space:nowrap;background:#fff;border:1px solid #E5E7EB;padding:9px 15px;border-radius:20px;font-size:13px}.chip.active{background:#0B3D2E;color:#fff}
+.sortBar{display:flex;justify-content:space-between;padding:10px 8px;background:#fff;border-bottom:1px solid #E8E8E8;font-size:14px;font-weight:600}
+.catGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;padding:0 8px}.catCard{background:#fff;padding:20px 10px;text-align:center;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.06);cursor:pointer}.catCard span{font-size:32px;display:block}.catCard b{font-size:15px}.catCard p{font-size:12px;color:#9CA3AF;margin-top:5px}
+.size-btn{padding:7px 12px;border:1px solid #E5E7EB;border-radius:20px;background:#fff;font-size:13px;font-weight:600}.size-btn.active{background:#0B3D2E;color:#fff}
+.comm-box{background:#FFFBEA;border:1px solid #E8D9A0;padding:10px;border-radius:10px;margin-top:8px;font-size:12px;line-height:1.6;color:#0B3D2E;text-align:center}
+.size-check{display:inline-block;margin:4px 8px 4px 0;font-size:14px;background:#F9FAFB;padding:6px 10px;border-radius:20px;border:1px solid #EDE6D6}.size-check input{width:auto;margin-right:5px}
+.badge{padding:4px 9px;border-radius:20px;font-size:12px;font-weight:700}.badge-Pending{background:#FEF3C7;color:#92400E}.badge-Accepted{background:#DBEAFE;color:#1E40AF}.badge-Shipped{background:#E0E7FF;color:#3730A3}.badge-Delivered{background:#D1FAE5;color:#065F46}.badge-Rejected{background:#FEE2E2;color:#991B1B}.badge-PAID{background:#D1FAE5;color:#065F46}.badge-COD{background:#FEF3C7;color:#92400E}
+.todo-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.todo-card{background:#fff;padding:14px;border-radius:12px;box-shadow:0 1px 8px rgba(0,0,0,.06);cursor:pointer}
+.seller-tabs{display:flex;gap:8px;margin-bottom:12px}.seller-tabs button{flex:1;padding:12px}.seller-tabs button.active{background:#0B3D2E;color:#fff}.seller-tabs button.inactive{background:#fff;color:#0B3D2E;border:1px solid #0B3D2E}
+.inv-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:#E8E8E8}.inv-item{background:#fff}.inv-item img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+#waModal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.9);z-index:10000;justify-content:center;align-items:center;padding:15px}#waModal.show{display:flex}
+.wa-box{background:#fff;width:100%;max-width:420px;border-radius:16px;padding:18px;max-height:90vh;overflow-y:auto}.wa-box textarea{width:100%;height:170px;padding:10px;font-size:13px;border:1px solid #E5E7EB;border-radius:10px;background:#F9FAFB}
+.order-thumb{width:90px;height:110px;object-fit:cover;border-radius:10px;background:#F3F4F6}
+#addrModal,#confirmModal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.9);z-index:10001;justify-content:center;align-items:center;padding:15px}#addrModal.show,#confirmModal.show{display:flex}
+.addr-box{background:#fff;width:100%;max-width:420px;border-radius:16px;padding:20px}.saved-addr{background:#F0FDF4;border:1px solid #BBF7D0;padding:12px;border-radius:10px;margin:10px 0;font-size:14px;line-height:1.6}
+.del-btn{background:#FEF2F2;color:#991B1B;border:1px solid #FECACA;padding:8px;width:100%;margin-top:6px;font-size:12px}.label-btn{background:#C9A227;color:#0B3D2E;padding:10px;width:100%;margin-top:8px;font-weight:800}.paste-btn{background:#fff;color:#0B3D2E;border:1px solid #0B3D2E;padding:10px;width:100%;margin-top:8px}
+.pay-btn{background:#5F259F;color:#fff;padding:12px;width:100%;margin-top:8px;font-weight:800}.pay-btn2{background:#00B9F1;color:#fff;padding:10px;width:100%;margin-top:6px}.view-badge{font-size:10px;color:#6B7280;background:#F3F4F6;padding:2px 6px;border-radius:20px;display:inline-block}
+.multi-preview{display:flex;gap:8px;overflow-x:auto;margin-top:10px}.multi-preview img{width:70px;height:90px;object-fit:cover;border-radius:8px;border:2px solid #C9A227}.multi-preview .add-more{width:70px;height:90px;border:2px dashed #C9A227;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:22px;color:#C9A227}
+.pay-success{background:#D1FAE5;border:1px solid #6EE7B7;padding:12px;border-radius:12px;margin:10px 0;text-align:center;color:#065F46}.pay-pending{background:#FEF3C7;border:1px solid #FDE68A;padding:12px;border-radius:12px;margin:10px 0;text-align:center;color:#92400E}.admin-alert{background:#FEF2F2;border:1px solid #FECACA;padding:12px;border-radius:12px;margin:12px 0;color:#991B1B}
+.header-right{display:flex;align-items:center;gap:8px}
+.cust-login-btn{background:#C9A227;color:#0B3D2E;font-weight:800;font-size:13px;padding:9px 12px;border-radius:10px;white-space:nowrap}
+#custProfileModal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.9);z-index:10002;justify-content:center;align-items:center;padding:15px}#custProfileModal.show{display:flex}
+.bottom-nav{z-index:60}
+#reels.active{position:fixed;top:0;left:0;right:0;bottom:58px;z-index:50;background:#000}
+#reelTop{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:10px 12px;color:#fff;background:linear-gradient(#000b,transparent)}
+#reelTop b{font-size:18px}#reelTop button{background:#C9A227;color:#0B3D2E;font-weight:800;font-size:13px;padding:9px 12px}
+#reelFeed{height:100%;overflow-y:scroll;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch}
+.reel{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;background:#000;overflow:hidden}
+.reel video{width:100%;height:100%;object-fit:contain;background:#000;display:block}
+.reel-side{position:absolute;right:10px;bottom:90px;display:flex;flex-direction:column;gap:6px;align-items:center;color:#fff}
+.reel-side button{background:rgba(0,0,0,.45);color:#fff;width:46px;height:46px;border-radius:50%;font-size:22px;padding:0}
+.reel-side small{display:block;font-size:11px;font-weight:700;text-align:center;margin-bottom:10px}
+.reel-info{position:absolute;left:12px;right:80px;bottom:18px;color:#fff;text-shadow:0 1px 3px #000;font-size:14px}
+.reel-info p{margin-top:6px}
+.reel-heart{position:absolute;top:50%;left:50%;font-size:90px;transform:translate(-50%,-50%) scale(0);opacity:0;pointer-events:none}
+.reel-heart.pop{animation:rpop .8s ease}
+@keyframes rpop{0%{transform:translate(-50%,-50%) scale(0);opacity:1}30%{transform:translate(-50%,-50%) scale(1.2);opacity:1}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
+#reelUpModal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.9);z-index:10003;justify-content:center;align-items:center;padding:15px}#reelUpModal.show{display:flex}
+.reel-side{bottom:60px}
+.reel-userrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.reel-av{display:inline-flex;width:34px;height:34px;border-radius:50%;background:#C9A227;color:#0B3D2E;font-weight:800;align-items:center;justify-content:center;cursor:pointer;border:2px solid #fff}
+.reel-user{cursor:pointer;text-decoration:underline;padding:6px 2px;font-size:15px}
+#cmtModal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);z-index:10004;align-items:flex-end}#cmtModal.show{display:flex}
+.cmt-box{background:#fff;width:100%;max-height:78vh;border-radius:18px 18px 0 0;display:flex;flex-direction:column}
+.cmt-head{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid #eee;font-weight:800}
+#cmtList{overflow-y:auto;padding:6px 14px;flex:1;min-height:140px}
+.cmt-item{display:flex;gap:10px;margin:12px 0;align-items:flex-start}
+.cmt-av,.rp-av{width:36px;height:36px;border-radius:50%;background:#0B3D2E;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer}
+.cmt-name{font-size:13px;cursor:pointer}.cmt-time{font-size:11px;color:#9CA3AF}.cmt-item p{font-size:14px;margin-top:2px;word-break:break-word}
+.cmt-del{background:#fff;padding:6px;font-size:16px}
+.cmt-empty{text-align:center;color:#9CA3AF;padding:30px 10px;font-size:14px}
+.cmt-bar{display:flex;gap:8px;padding:10px;border-top:1px solid #eee}.cmt-bar input{flex:1;margin:0}
+#rpModal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#fff;z-index:10004;overflow-y:auto;padding-bottom:30px}#rpModal.show{display:block}
+.rp-top{position:sticky;top:0;background:#0B3D2E;color:#fff;display:flex;align-items:center;gap:14px;padding:10px 12px;z-index:2}.rp-top button{background:#fff;color:#0B3D2E;width:36px;height:36px;border-radius:50%;padding:0;font-size:18px}
+.rp-head{display:flex;align-items:center;gap:14px;padding:16px 14px 6px}.rp-av{width:76px;height:76px;font-size:32px;cursor:default;background:#C9A227;color:#0B3D2E}
+.rp-stats{display:flex;flex:1;justify-content:space-around;text-align:center}.rp-st b{display:block;font-size:17px}.rp-st span{font-size:11px;color:#6B7280}
+.rp-name{font-weight:800;font-size:16px;padding:4px 14px}.rp-bio{font-size:13px;padding:0 14px 6px;color:#374151}
+.rp-btns{display:flex;gap:8px;padding:8px 14px}.rp-btns button{flex:1;padding:10px;background:#F3F4F6;color:#111}.rp-btns .rp-follow{background:#0B3D2E;color:#fff}.rp-btns .rp-on{background:#E8F5E9;color:#0B7A3E;border:1px solid #BBF7D0}
+.rp-tabs{display:flex;border-top:1px solid #eee;border-bottom:1px solid #eee;margin-top:6px}.rp-tabs button{flex:1;background:#fff;border-radius:0;padding:12px;color:#9CA3AF;border-bottom:3px solid transparent}.rp-tabs button.on{color:#0B3D2E;border-bottom-color:#0B3D2E}
+.rp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:2px}.rp-cell{position:relative;aspect-ratio:9/14;background:#000;overflow:hidden;cursor:pointer}.rp-cell video{width:100%;height:100%;object-fit:cover;pointer-events:none}.rp-cell span{position:absolute;left:5px;bottom:4px;color:#fff;font-size:11px;font-weight:700;text-shadow:0 1px 2px #000}
+.rp-dash{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:12px 14px}.rp-box{background:#F0FDF4;border:1px solid #BBF7D0;border-radius:12px;padding:12px;text-align:center}.rp-box div{font-size:22px}.rp-box b{display:block;font-size:22px;color:#0B3D2E}.rp-box span{font-size:12px;color:#6B7280}
+.rp-best{background:#FFFBEA;border:1px solid #E8D9A0;border-radius:12px;padding:12px;margin:0 14px;font-size:13px}.rp-h4{padding:14px 14px 4px}
+.rp-row{display:flex;gap:10px;align-items:center;padding:8px 14px;border-bottom:1px solid #f1f1f1}.rp-row video{width:56px;height:76px;object-fit:cover;border-radius:8px;background:#000}.rp-row p{font-size:12px;color:#6B7280;margin-top:3px}.rp-cap{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+.reel-side{bottom:64px;gap:2px;z-index:6}
+.reel-side button{width:40px;height:40px;font-size:19px}
+.reel-side small{font-size:11px;margin-bottom:6px}
+.reel-side .rv{font-size:18px;line-height:1}
+@media (max-height:600px){.reel-side .rv,.reel-side .rv+small{display:none}}
+#reelTop{pointer-events:none}#reelTop button{pointer-events:auto}
+.uav{background-size:cover;background-position:center}
+.rp-av{position:relative}.rp-av.rp-own{cursor:pointer}.rp-av.rp-own::after{content:"📷";position:absolute;right:-2px;bottom:-2px;width:26px;height:26px;border-radius:50%;background:#fff;border:1px solid #ddd;font-size:14px;display:flex;align-items:center;justify-content:center}
+#reelTop{gap:6px}#reelTop b{flex:1}#reelTop button{font-size:12px;padding:8px 10px}#reelMode{background:rgba(255,255,255,.25)!important;color:#fff!important}
+.reel-viral{position:absolute;top:60px;left:12px;background:linear-gradient(90deg,#FF4D00,#FF9800);color:#fff;font-size:12px;font-weight:800;padding:4px 10px;border-radius:20px;z-index:4}
+.trend-badge{font-size:10px;font-weight:800;color:#fff;background:linear-gradient(90deg,#FF4D00,#FF9800);padding:1px 6px;border-radius:3px}
+.reel-shop{background:#C9A227;color:#0B3D2E;font-weight:800;font-size:13px;padding:9px 14px;border-radius:20px;margin-top:8px;border:0;cursor:pointer}
+.seller-tabs{display:none}
+#sellerNav{z-index:60}
+</style>
+<style>.ocard{background:#fff;border:1px solid #EDE6D6;border-radius:14px;margin:10px 8px;padding:12px;box-shadow:0 1px 8px rgba(0,0,0,.06)}.ocard img{width:70px;height:88px;object-fit:cover;border-radius:8px;background:#F3F4F6}.orow{display:flex;gap:10px}.ocard p{font-size:13px;margin:4px 0}.ocard a{color:#1E3A5F;font-weight:700}.cash{background:#FEF3C7;border:1px solid #FDE68A;padding:8px;border-radius:8px;font-weight:800;font-size:13px;margin-top:6px}.paid{background:#D1FAE5;border:1px solid #6EE7B7;padding:8px;border-radius:8px;font-weight:800;font-size:13px;margin-top:6px}.sellerBox{background:#F0FDF4;border:1px solid #BBF7D0;padding:8px;border-radius:8px;margin-top:6px}.custBox{background:#FFFBEA;border:1px solid #E8D9A0;padding:8px;border-radius:8px;margin-top:6px}.empty{text-align:center;color:#9CA3AF;padding:40px 10px}</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js"></script>
+</head><body>
+<header><div><h2>🚚 HANLI BZR COURIER</h2><p id="hdSub">Meerut Delivery Partner</p></div><div class="header-right"><button id="refBtn" style="display:none" onclick="loadAll()">🔄 Refresh</button></div></header>
+<div id="newBanner" style="display:none;background:#FEF3C7;color:#92400E;font-weight:800;text-align:center;padding:10px">🔔 Naya Pickup Ready Hai!</div>
+<section id="auth" class="page active">
+<div class="box" id="loginBox"><h3>Courier Login</h3><input id="lMobile" type="tel" maxlength="10" placeholder="Mobile Number"><input id="lPin" type="password" placeholder="PIN / Password"><button class="mainbtn" onclick="loginCourier()">Login</button><p id="loginMsg" class="msg"></p></div>
+<div class="box"><h3>Naya Courier - Registration</h3><input id="rName" placeholder="Apna Naam"><input id="rMobile" type="tel" maxlength="10" placeholder="10 Digit Mobile Number"><input id="rPin" type="password" maxlength="20" placeholder="6 Digit Ya Usse Bada PIN"><p style="font-size:13px;margin-top:8px"><b>📍 Kaun Se Zone Me Kaam Karoge?</b></p><label class="size-check"><input type="checkbox" id="rAll">Sab Zone</label><div id="rZones"></div><button class="mainbtn orange" onclick="registerCourier()">Registration Karo</button><p id="regMsg" class="msg"></p></div>
+</section>
+<section id="pending" class="page"><div class="box" style="text-align:center"><h3>⏳ Approval Baaki Hai</h3><p style="margin:10px 0;font-size:14px">Owner aapko approve karega, uske baad kaam shuru kar sakte ho.</p><button class="mainbtn red" onclick="logoutCourier()">Logout</button></div></section>
+<section id="tab-pickup" class="page"><h2 class="title">📦 Pickup - Seller Se Uthao</h2><button class="mainbtn orange" style="width:calc(100% - 16px);margin:8px" onclick="openScan()">📷 Label Scan Karo</button><div id="pickupList"></div></section>
+<section id="tab-delivery" class="page"><h2 class="title">🚚 Delivery - Customer Tak Pahunchao</h2><button class="mainbtn orange" style="width:calc(100% - 16px);margin:8px" onclick="openScan()">📷 Label Scan Karo</button><div id="deliveryList"></div></section>
+<section id="tab-done" class="page"><h2 class="title">✅ Meri Deliveries</h2><div id="doneList"></div></section>
+<section id="tab-profile" class="page"><h2 class="title">👤 Mera Profile</h2><div class="box"><p id="pfInfo" style="font-size:14px;line-height:1.7"></p><p style="font-size:13px;margin-top:10px"><b>📍 Mere Zones:</b></p><label class="size-check"><input type="checkbox" id="eAll">Sab Zone</label><div id="eZones"></div><button class="mainbtn orange" onclick="saveZones()">Zones Save Karo</button><p id="pfMsg" class="msg"></p><button class="mainbtn red" onclick="logoutCourier()">Logout</button></div></section>
+<div id="scanModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#000;z-index:10010;flex-direction:column;align-items:center;justify-content:center;padding:10px"><video id="scanVideo" playsinline muted style="width:100%;max-height:68vh;object-fit:cover;border-radius:12px"></video><p style="color:#fff;margin:12px;font-weight:700;text-align:center">📷 Packet ke Label ka QR camera ke saamne lao</p><button class="mainbtn red" style="width:90%" onclick="closeScan()">❌ Band Karo</button><canvas id="scanCanvas" style="display:none"></canvas></div>
+<nav id="courierNav" class="bottom-nav" style="display:none"><button id="nav-pickup" class="nav-btn active" onclick="showTab('pickup')"><span>📦</span>Pickup</button><button id="nav-delivery" class="nav-btn" onclick="showTab('delivery')"><span>🚚</span>Delivery</button><button id="nav-done" class="nav-btn" onclick="showTab('done')"><span>✅</span>Done</button><button id="nav-profile" class="nav-btn" onclick="showTab('profile')"><span>👤</span>Profile</button></nav>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.2.0/firebase-app.js";
+import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.2.0/firebase-auth.js";
+import {getFirestore,collection,doc,setDoc,getDoc,getDocs,updateDoc,runTransaction,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.2.0/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyCmYTa25MrWmPVkWf4IgVJ7C7gvjjjZ5xQ",authDomain:"hanli-bazaar-371f5.firebaseapp.com",projectId:"hanli-bazaar-371f5",storageBucket:"hanli-bazaar-371f5.firebasestorage.app",messagingSenderId:"214125118916",appId:"1:214125118916:web:aafd9a50e58db92154d091"};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const ZONES=["Dhavai Nagar", "Lakhipura", "Kaanch Ke Pul", "Ahmad Nagar", "Gali No. 16 / Lakhipura Road", "Islamabad", "Bhumiya Ke Pul", "Tala Factory", "Shyam Nagar", "100 Futa", "Asiyana Colony", "Tarapuri", "60 Futa", "Jamia Chowk", "Dusra Area"];
+const $=id=>document.getElementById(id);
+const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cEmail=m=>m+"@courier.hanlibzr.com";
+const tms=x=>{try{return x&&x.toMillis?x.toMillis():0}catch(e){return 0}};
+let me=null,orders=[],sellers={},curTab="pickup",registering=false;
+function zoneBoxes(id,sel){$(id).innerHTML=ZONES.map(z=>'<label class="size-check"><input type="checkbox" value="'+z+'"'+(sel&&sel.includes(z)?" checked":"")+'>'+z+'</label>').join("")}
+zoneBoxes("rZones",[]);
+
+window.showTab=function(t){
+  curTab=t;
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  $("tab-"+t).classList.add("active");
+  ["pickup","delivery","done","profile"].forEach(x=>$("nav-"+x).classList.toggle("active",x===t));
+  window.scrollTo(0,0);
+  if(t!=="profile")renderAll();
+};
+function showAuth(){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$("auth").classList.add("active");$("courierNav").style.display="none";$("refBtn").style.display="none";$("hdSub").textContent="Meerut Delivery Partner"}
+function showPending(){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$("pending").classList.add("active");$("courierNav").style.display="none"}
+async function enterApp(){
+  $("courierNav").style.display="flex";$("refBtn").style.display="block";$("hdSub").textContent="👋 "+me.name;
+  $("pfInfo").innerHTML="👤 "+esc(me.name)+"<br>📞 "+esc(me.mobile);
+  $("eAll").checked=!!me.allZones;zoneBoxes("eZones",me.zones||[]);
+  showTab("pickup");
+  await loadAll();
+}
+onAuthStateChanged(auth,async u=>{
+  if(registering)return;
+  if(!u){me=null;showAuth();return}
+  try{
+    const g=await getDoc(doc(db,"couriers",u.uid));
+    if(!g.exists()){$("loginMsg").textContent="Ye Courier account nahi hai.";await signOut(auth);return}
+    me=g.data();
+    if(!me.approved){showPending();return}
+    enterApp();
+  }catch(e){$("loginMsg").textContent=e.message}
+});
+window.registerCourier=async function(){
+  try{
+    const name=$("rName").value.trim(),mobile=$("rMobile").value.trim(),pin=$("rPin").value;
+    const all=$("rAll").checked,zs=[...document.querySelectorAll("#rZones input:checked")].map(x=>x.value);
+    if(!name||!/^[0-9]{10}$/.test(mobile)||pin.length<6){alert("Naam, 10 digit Mobile aur 6+ digit PIN bharo.");return}
+    if(!all&&!zs.length){alert("Kam se kam ek Zone chuno.");return}
+    registering=true;
+    const r=await createUserWithEmailAndPassword(auth,cEmail(mobile),pin);
+    await setDoc(doc(db,"couriers",r.user.uid),{uid:r.user.uid,name:name,mobile:mobile,zones:zs,allZones:all,approved:false,createdAt:serverTimestamp()});
+    await signOut(auth);
+    registering=false;
+    $("lMobile").value=mobile;
+    $("regMsg").style.color="#065F46";$("regMsg").textContent="✅ Registration Ho Gaya! Owner approve karega, uske baad upar Login karo.";
+  }catch(e){
+    registering=false;
+    try{if(auth.currentUser)await auth.currentUser.delete()}catch(e2){}
+    let m=e.message;
+    if(e.code==="auth/email-already-in-use")m="Ye mobile pehle se registered hai. Upar seedha Login karo.";
+    else if(e.code==="permission-denied"||/permission/i.test(e.message||""))m="Registration save nahi hua: Firebase Rules me 'couriers' allow nahi hai. Owner ko Rules me couriers allow karna hoga.";
+    $("regMsg").style.color="#B91C1C";$("regMsg").textContent=m;
+  }
+};
+window.loginCourier=async function(){
+  try{
+    $("loginMsg").textContent="";
+    const m=$("lMobile").value.trim(),p=$("lPin").value;
+    if(!/^[0-9]{10}$/.test(m)||!p){alert("Mobile aur PIN bharo.");return}
+    await signInWithEmailAndPassword(auth,cEmail(m),p);
+  }catch(e){
+    const c=e.code||"";
+    $("loginMsg").textContent=(c==="auth/invalid-credential"||c==="auth/wrong-password"||c==="auth/user-not-found"||c==="auth/invalid-login-credentials")?"Ye mobile registered nahi hai ya PIN galat hai. Naya ho to pehle neeche Registration karo.":(c==="auth/network-request-failed"?"Internet nahi chal raha.":"Login nahi hua: "+(c||e.message));
+  }
+};
+window.logoutCourier=async function(){await signOut(auth);me=null;orders=[]};
+window.saveZones=async function(){
+  try{
+    const all=$("eAll").checked,zs=[...document.querySelectorAll("#eZones input:checked")].map(x=>x.value);
+    if(!all&&!zs.length){alert("Kam se kam ek Zone chuno.");return}
+    await updateDoc(doc(db,"couriers",me.uid),{zones:zs,allZones:all});
+    me.zones=zs;me.allZones=all;
+    $("pfMsg").style.color="#065F46";$("pfMsg").textContent="✅ Zones Save Ho Gaye!";
+    renderAll();
+  }catch(e){$("pfMsg").style.color="#B91C1C";$("pfMsg").textContent=e.message}
+};
+window.loadAll=async function(){
+  if(!me)return;
+  try{
+    const [os,ss]=await Promise.all([getDocs(collection(db,"orders")),getDocs(collection(db,"sellers"))]);
+    orders=[];os.forEach(d=>orders.push({id:d.id,...d.data()}));
+    sellers={};ss.forEach(d=>{const s=d.data();if(s.uid)sellers[s.uid]=s});
+    orders.sort((a,b)=>tms(b.createdAt)-tms(a.createdAt));
+    renderAll();
+  }catch(e){alert("Orders load nahi hue: "+e.message)}
+};
+const sellerOf=o=>sellers[o.sellerUid]||{};
+const zoneOf=o=>sellerOf(o).zone||"";
+const inMyZones=o=>{if(me.allZones)return true;const z=zoneOf(o);return !z||(me.zones||[]).includes(z)};
+const tel=n=>n?'<a href="tel:'+esc(n)+'">📞 '+esc(n)+'</a>':"";
+const mapLink=a=>'<a target="_blank" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(a+" Meerut")+'">🗺️ Map</a>';
+const moneyBox=o=>o.paymentMethod==="UPI"?'<div class="paid">💳 Online Paid - Customer Se Cash Mat Lena</div>':'<div class="cash">💵 COD - Customer Se Cash Lena: ₹'+esc(o.price)+'</div>';
+const thumb=o=>o.productImage?'<img src="'+o.productImage+'">':'<img src="https://placehold.co/70x88?text=HB">';
+function renderAll(){
+  if(!me)return;
+  renderPickup();renderDelivery();renderDone();
+}
+let lastPick=-1;
+const claimOf=o=>(o.pickupCourierUid&&(Date.now()-Number(o.pickupAtMs||0)<3*3600000))?{uid:o.pickupCourierUid,name:o.pickupCourierName,mobile:o.pickupCourierMobile}:null;
+function renderPickup(){
+  const list=orders.filter(o=>o.status==="Accepted"&&o.labelDone&&inMyZones(o));
+  if(lastPick>=0&&list.length>lastPick){const b=$("newBanner");b.style.display="block";setTimeout(()=>{b.style.display="none"},9000);try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}}
+  lastPick=list.length;
+  const sc=new Set(list.map(o=>o.sellerUid||o.sellerId)).size;
+  $("pickupList").innerHTML=list.length?('<div class="box" style="background:#0B3D2E;color:#fff"><p>Total Pickup: <b>'+list.length+'</b> order • <b>'+sc+'</b> seller</p></div>'+groupHtml(list)):'<p class="empty">Abhi aapke zone me koi pickup ready nahi hai.<br>Jab seller label download karega tab yahan dikhega.<br>Refresh karte raho 🔄</p>';
+  $("nav-pickup").innerHTML='<span>📦</span>Pickup'+(list.length?' ('+list.length+')':"");
+}
+function groupHtml(list){
+  const g={};
+  list.forEach(o=>{const z=zoneOf(o)||"Zone Nahi Bataya",k=o.sellerUid||o.sellerId||"x";g[z]=g[z]||{};(g[z][k]=g[z][k]||[]).push(o)});
+  return Object.keys(g).sort().map(z=>{
+    const sz=g[z],total=Object.values(sz).reduce((a,b)=>a+b.length,0);
+    return '<h3 class="title">📍 '+esc(z)+' ('+total+' order)</h3>'+Object.keys(sz).map(k=>sellerGroup(sz[k])).join("");
+  }).join("");
+}
+function sellerGroup(arr){
+  const o0=arr[0],s=sellerOf(o0),uid=esc(o0.sellerUid||"");
+  const addr=s.address?esc(s.address)+(s.pincode?", "+esc(s.pincode):""):"Address nahi diya - Seller ko call karo";
+  const cl=claimOf(o0),mine=cl&&cl.uid===me.uid,other=cl&&!mine;
+  let act="";
+  if(!cl)act='<button class="mainbtn orange" onclick="claimSeller(\''+uid+'\')">🏃 Main Pickup Ke Liye Ja Raha Hoon</button>';
+  else if(mine)act='<div class="paid">🏃 Aap pickup ke liye ja rahe ho - Seller ko dikh raha hai</div><button class="mainbtn blue" onclick="takeSeller(\''+uid+'\')">🚚 Sab '+arr.length+' Order Pickup Liye - Ship Karo</button><button class="mainbtn red" onclick="releaseSeller(\''+uid+'\')">❌ Nahi Ja Paya - Claim Hatao</button>';
+  else act='<div class="cash">🚚 '+esc(cl.name||"Dusra courier")+' is seller ke pickup ke liye ja raha hai</div>';
+  return '<div class="ocard"><div class="sellerBox"><b>🏪 '+esc(o0.seller||s.name||"Seller")+' - '+arr.length+' Order Pickup</b><p>🏠 '+addr+' '+(s.address?mapLink(s.address+" "+(s.pincode||"")):"")+'</p><p>'+tel(s.mobile||o0.sellerMobile)+'</p></div>'+arr.map(o=>pickupRow(o,mine)).join("")+act+'</div>';
+}
+function pickupRow(o,showBtn){
+  return '<div class="orow" style="margin-top:8px;border-top:1px dashed #E5E7EB;padding-top:8px">'+thumb(o)+'<div style="flex:1"><b>'+esc(o.productName||"Product")+'</b><p>Size: '+esc(o.size||"")+' • ₹'+esc(o.price)+'</p><p style="font-size:11px;color:#6B7280">Order: '+esc(o.id)+'</p>'+moneyBox(o)+(showBtn?'<button class="mainbtn" style="margin-top:6px;padding:8px;font-size:12px" onclick="takeOrder(\''+o.id+'\')">🚚 Sirf Ye Ship Karo</button>':'')+'</div></div>';
+}
+function renderDelivery(){
+  const list=orders.filter(o=>o.status==="Shipped"&&o.courierUid===me.uid);
+  $("deliveryList").innerHTML=list.length?list.map(deliveryCard).join(""):'<p class="empty">Abhi koi delivery baaki nahi hai.</p>';
+  $("nav-delivery").innerHTML='<span>🚚</span>Delivery'+(list.length?' ('+list.length+')':"");
+}
+function deliveryCard(o){
+  const s=sellerOf(o);
+  return '<div class="ocard"><div class="orow">'+thumb(o)+'<div><b>'+esc(o.productName||"Product")+'</b><p>Size: '+esc(o.size||"")+' • ₹'+esc(o.price)+'</p><p style="font-size:11px;color:#6B7280">Order: '+esc(o.id)+'</p></div></div>'+
+  '<div class="custBox"><b>👤 '+esc(o.customerName||"")+'</b><p>🏠 '+esc(o.customerAddress||"")+' '+mapLink(o.customerAddress||"")+'</p><p>'+tel(o.customerPhone)+'</p></div>'+
+  moneyBox(o)+
+  '<p style="font-size:12px;color:#6B7280;margin-top:6px">Pickup tha: '+esc(o.seller||s.name||"")+'</p>'+
+  '<button class="mainbtn green" onclick="deliverOrder(\''+o.id+'\')">✅ Customer Ko Deliver Ho Gaya</button></div>';
+}
+function renderDone(){
+  const list=orders.filter(o=>o.status==="Delivered"&&o.courierUid===me.uid);
+  let cash=0;list.forEach(o=>{if(o.paymentMethod!=="UPI")cash+=Number(o.price||0)});
+  $("doneList").innerHTML='<div class="box" style="background:#0B3D2E;color:#fff"><p>Total Deliveries: <b>'+list.length+'</b></p><p>COD Cash Collect Kiya: ₹<b>'+cash+'</b></p></div>'+
+   (list.length?list.map(o=>'<div class="ocard"><div class="orow">'+thumb(o)+'<div><b>'+esc(o.productName||"Product")+'</b><p>₹'+esc(o.price)+' • '+(o.paymentMethod==="UPI"?"💳 Paid":"💵 COD")+'</p><p>👤 '+esc(o.customerName||"")+'</p></div></div></div>').join(""):'<p class="empty">Abhi koi delivery complete nahi hui.</p>');
+}
+async function shipTxn(id){
+  await runTransaction(db,async t=>{
+    const ref=doc(db,"orders",id),sn=await t.get(ref);
+    if(!sn.exists())throw new Error("Order nahi mila.");
+    const d=sn.data();
+    if(d.status!=="Accepted")throw new Error("Ye order kisi aur courier ne le liya hai ya abhi accept nahi hua.");
+    const cl=claimOf(d);
+    if(cl&&cl.uid!==me.uid)throw new Error("Ye order "+(cl.name||"dusre courier")+" ne pickup ke liye claim kiya hai.");
+    t.update(ref,{status:"Shipped",courierUid:me.uid,courierName:me.name,courierMobile:me.mobile,shippedAt:serverTimestamp()});
+  });
+}
+window.takeOrder=async function(id){
+  if(!confirm("Is order ko seller se utha liya? Ab Ship ho jayega."))return;
+  try{await shipTxn(id);await loadAll();showTab("delivery")}
+  catch(e){alert(e.message);loadAll()}
+};
+async function claimTxn(id,release){
+  await runTransaction(db,async t=>{
+    const ref=doc(db,"orders",id),sn=await t.get(ref);
+    if(!sn.exists())throw new Error("Order nahi mila.");
+    const d=sn.data();
+    if(d.status!=="Accepted")throw new Error("Order ab Accepted nahi hai.");
+    const cl=claimOf(d);
+    if(cl&&cl.uid!==me.uid)throw new Error((cl.name||"Dusra courier")+" pehle claim kar chuka hai.");
+    if(release)t.update(ref,{pickupCourierUid:null,pickupCourierName:null,pickupCourierMobile:null,pickupAtMs:null});
+    else t.update(ref,{pickupCourierUid:me.uid,pickupCourierName:me.name,pickupCourierMobile:me.mobile,pickupAtMs:Date.now()});
+  });
+}
+window.claimSeller=async function(uid){
+  const arr=orders.filter(o=>o.sellerUid===uid&&o.status==="Accepted"&&o.labelDone&&inMyZones(o));
+  let fail=0;
+  for(const o of arr){try{await claimTxn(o.id,false)}catch(e){fail++}}
+  await loadAll();
+  if(fail)alert(fail+" order ke liye dusre courier ne pehle claim kar liya.");
+  else alert("✅ Seller ko dikh gaya ki aap pickup ke liye aa rahe ho. Seller ke paas jao aur packet scan karo.");
+};
+window.releaseSeller=async function(uid){
+  const arr=orders.filter(o=>o.sellerUid===uid&&o.status==="Accepted"&&o.pickupCourierUid===me.uid);
+  for(const o of arr){try{await claimTxn(o.id,true)}catch(e){}}
+  await loadAll();
+};
+window.takeSeller=async function(uid){
+  const arr=orders.filter(o=>o.sellerUid===uid&&o.status==="Accepted"&&o.labelDone&&inMyZones(o));
+  if(!arr.length)return;
+  if(!confirm("Is seller ke "+arr.length+" order pickup kar liye? Sab Ship ho jayenge."))return;
+  let ok=0,fail=0;
+  for(const o of arr){try{await shipTxn(o.id);ok++}catch(e){fail++}}
+  await loadAll();showTab("delivery");
+  if(fail)alert(ok+" order Ship hue. "+fail+" order kisi aur courier ne le liye.");
+};
+window.deliverOrder=async function(id){
+  const o=orders.find(x=>x.id===id);if(!o||o.courierUid!==me.uid)return;
+  const msg=o.paymentMethod==="UPI"?"Customer ko order de diya?":"Customer ko order de diya aur ₹"+o.price+" cash le liya?";
+  if(!confirm(msg))return;
+  try{
+    await updateDoc(doc(db,"orders",id),{status:"Delivered",deliveredAt:serverTimestamp(),cashCollected:o.paymentMethod!=="UPI"});
+    await loadAll();showTab("done");
+  }catch(e){alert(e.message)}
+};
+
+/* ===== QR SCAN: label scan karte hi Pickup / Delivery ===== */
+let scanStream=null,scanOn=false;
+window.openScan=async function(){
+  if(typeof jsQR==="undefined"){alert("Scanner load nahi hua. Internet check karke page refresh karo.");return}
+  try{scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}},audio:false})}
+  catch(e){alert("Camera ki permission allow karo.");return}
+  const v=$("scanVideo");v.srcObject=scanStream;
+  try{await v.play()}catch(e){}
+  $("scanModal").style.display="flex";scanOn=true;requestAnimationFrame(scanTick);
+};
+window.closeScan=function(){
+  scanOn=false;
+  if(scanStream){scanStream.getTracks().forEach(t=>t.stop());scanStream=null}
+  $("scanVideo").srcObject=null;$("scanModal").style.display="none";
+};
+function scanTick(){
+  if(!scanOn)return;
+  const v=$("scanVideo");
+  if(v.readyState===v.HAVE_ENOUGH_DATA&&v.videoWidth){
+    const sc=Math.min(1,640/v.videoWidth),w=Math.round(v.videoWidth*sc),h=Math.round(v.videoHeight*sc);
+    const c=$("scanCanvas");c.width=w;c.height=h;
+    const ctx=c.getContext("2d",{willReadFrequently:true});ctx.drawImage(v,0,0,w,h);
+    const img=ctx.getImageData(0,0,w,h);
+    const code=jsQR(img.data,w,h,{inversionAttempts:"dontInvert"});
+    if(code&&code.data&&code.data.indexOf("HB:")===0){closeScan();handleScan(code.data.slice(3));return}
+  }
+  requestAnimationFrame(scanTick);
+}
+async function handleScan(id){
+  await loadAll();
+  const o=orders.find(x=>x.id===id);
+  if(!o){alert("Ye order nahi mila.");return}
+  if(o.status==="Accepted"){
+    if(!inMyZones(o)&&!confirm("Ye order aapke zone ka nahi hai. Phir bhi pickup karna hai?"))return;
+    await takeOrder(id);
+  }else if(o.status==="Shipped"&&o.courierUid===me.uid){
+    await deliverOrder(id);
+  }else if(o.status==="Shipped"){
+    alert("Ye order "+(o.courierName||"kisi aur courier")+" ke paas hai.");
+  }else if(o.status==="Delivered"){
+    alert("Ye order pehle hi Deliver ho chuka hai.");
+  }else{
+    alert("Ye order abhi pickup ke liye taiyar nahi hai. Status: "+o.status);
+  }
+}
+setInterval(()=>{if(me&&me.approved&&document.visibilityState==="visible")loadAll()},60000);
+</script>
+</body></html>
