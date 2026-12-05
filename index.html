@@ -107,8 +107,7 @@ input,select{width:100%;padding:13px;margin:7px 0;border:1px solid #E5E7EB;borde
 .seller-tabs{display:none}
 #sellerNav{z-index:60}
 </style>
-<style>.ocard{background:#fff;border:1px solid #EDE6D6;border-radius:14px;margin:10px 8px;padding:12px;box-shadow:0 1px 8px rgba(0,0,0,.06)}.ocard img{width:70px;height:88px;object-fit:cover;border-radius:8px;background:#F3F4F6}.orow{display:flex;gap:10px}.ocard p{font-size:13px;margin:4px 0}.ocard a{color:#1E3A5F;font-weight:700}.cash{background:#FEF3C7;border:1px solid #FDE68A;padding:8px;border-radius:8px;font-weight:800;font-size:13px;margin-top:6px}.paid{background:#D1FAE5;border:1px solid #6EE7B7;padding:8px;border-radius:8px;font-weight:800;font-size:13px;margin-top:6px}.sellerBox{background:#F0FDF4;border:1px solid #BBF7D0;padding:8px;border-radius:8px;margin-top:6px}.custBox{background:#FFFBEA;border:1px solid #E8D9A0;padding:8px;border-radius:8px;margin-top:6px}.empty{text-align:center;color:#9CA3AF;padding:40px 10px}</style>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js"></script>
+<style>.ocard{background:#fff;border:1px solid #EDE6D6;border-radius:14px;margin:10px 8px;padding:12px;box-shadow:0 1px 8px rgba(0,0,0,.06)}.ocard img{width:70px;height:88px;object-fit:cover;border-radius:8px;background:#F3F4F6}.orow{display:flex;gap:10px}.ocard p{font-size:13px;margin:4px 0}.ocard a{color:#1E3A5F;font-weight:700}.cash{background:#FEF3C7;border:1px solid #FDE68A;padding:8px;border-radius:8px;font-weight:800;font-size:13px;margin-top:6px}.paid{background:#D1FAE5;border:1px solid #6EE7B7;padding:8px;border-radius:8px;font-weight:800;font-size:13px;margin-top:6px}.sellerBox{background:#F0FDF4;border:1px solid #BBF7D0;padding:8px;border-radius:8px;margin-top:6px}.custBox{background:#FFFBEA;border:1px solid #E8D9A0;padding:8px;border-radius:8px;margin-top:6px}.empty{text-align:center;color:#9CA3AF;padding:40px 10px}.scanhint{background:#EFF6FF;border:1px solid #BFDBFE;color:#1E3A5F;padding:8px;border-radius:8px;font-size:12px;font-weight:700;margin-top:6px}</style>
 </head><body>
 <header><div><h2>🚚 HANLI BZR COURIER</h2><p id="hdSub">Meerut Delivery Partner</p></div><div class="header-right"><button id="refBtn" style="display:none" onclick="loadAll()">🔄 Refresh</button></div></header>
 <div id="newBanner" style="display:none;background:#FEF3C7;color:#92400E;font-weight:800;text-align:center;padding:10px">🔔 Naya Pickup Ready Hai!</div>
@@ -117,11 +116,11 @@ input,select{width:100%;padding:13px;margin:7px 0;border:1px solid #E5E7EB;borde
 <div class="box"><h3>Naya Courier - Registration</h3><input id="rName" placeholder="Apna Naam"><input id="rMobile" type="tel" maxlength="10" placeholder="10 Digit Mobile Number"><input id="rPin" type="password" maxlength="20" placeholder="6 Digit Ya Usse Bada PIN"><p style="font-size:13px;margin-top:8px"><b>📍 Kaun Se Zone Me Kaam Karoge?</b></p><label class="size-check"><input type="checkbox" id="rAll">Sab Zone</label><div id="rZones"></div><button class="mainbtn orange" onclick="registerCourier()">Registration Karo</button><p id="regMsg" class="msg"></p></div>
 </section>
 <section id="pending" class="page"><div class="box" style="text-align:center"><h3>⏳ Approval Baaki Hai</h3><p style="margin:10px 0;font-size:14px">Owner aapko approve karega, uske baad kaam shuru kar sakte ho.</p><button class="mainbtn red" onclick="logoutCourier()">Logout</button></div></section>
-<section id="tab-pickup" class="page"><h2 class="title">📦 Pickup - Seller Se Uthao</h2><button class="mainbtn orange" style="width:calc(100% - 16px);margin:8px" onclick="openScan()">📷 Label Scan Karo</button><div id="pickupList"></div></section>
+<section id="tab-pickup" class="page"><h2 class="title">📦 Pickup - Seller Se Uthao</h2><button class="mainbtn orange" style="width:calc(100% - 16px);margin:8px" onclick="openScan()">📷 Label Scan Karo (Scan se hi Ship hoga)</button><div id="pickupList"></div></section>
 <section id="tab-delivery" class="page"><h2 class="title">🚚 Delivery - Customer Tak Pahunchao</h2><button class="mainbtn orange" style="width:calc(100% - 16px);margin:8px" onclick="openScan()">📷 Label Scan Karo</button><div id="deliveryList"></div></section>
 <section id="tab-done" class="page"><h2 class="title">✅ Meri Deliveries</h2><div id="doneList"></div></section>
 <section id="tab-profile" class="page"><h2 class="title">👤 Mera Profile</h2><div class="box"><p id="pfInfo" style="font-size:14px;line-height:1.7"></p><p style="font-size:13px;margin-top:10px"><b>📍 Mere Zones:</b></p><label class="size-check"><input type="checkbox" id="eAll">Sab Zone</label><div id="eZones"></div><button class="mainbtn orange" onclick="saveZones()">Zones Save Karo</button><p id="pfMsg" class="msg"></p><button class="mainbtn red" onclick="logoutCourier()">Logout</button></div></section>
-<div id="scanModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#000;z-index:10010;flex-direction:column;align-items:center;justify-content:center;padding:10px"><video id="scanVideo" playsinline muted style="width:100%;max-height:68vh;object-fit:cover;border-radius:12px"></video><p style="color:#fff;margin:12px;font-weight:700;text-align:center">📷 Packet ke Label ka QR camera ke saamne lao</p><button class="mainbtn red" style="width:90%" onclick="closeScan()">❌ Band Karo</button><canvas id="scanCanvas" style="display:none"></canvas></div>
+<div id="scanModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#000;z-index:10010;flex-direction:column;align-items:center;justify-content:center;padding:10px"><video id="scanVideo" playsinline webkit-playsinline muted autoplay style="width:100%;max-height:60vh;object-fit:cover;border-radius:12px"></video><p id="scanMsg" style="color:#fff;margin:12px 8px 4px;font-weight:700;text-align:center;font-size:15px;min-height:42px">📷 Packet ke Label ka QR camera ke saamne lao</p><p style="color:#9CA3AF;font-size:12px;text-align:center;margin:0 8px 8px">Ek ke baad ek sab packet ke label scan karo. Jab ho jaye tab Band Karo dabao.</p><button class="mainbtn red" style="width:90%" onclick="closeScan()">✅ Ho Gaya - Band Karo</button><canvas id="scanCanvas" style="display:none"></canvas></div>
 <nav id="courierNav" class="bottom-nav" style="display:none"><button id="nav-pickup" class="nav-btn active" onclick="showTab('pickup')"><span>📦</span>Pickup</button><button id="nav-delivery" class="nav-btn" onclick="showTab('delivery')"><span>🚚</span>Delivery</button><button id="nav-done" class="nav-btn" onclick="showTab('done')"><span>✅</span>Done</button><button id="nav-profile" class="nav-btn" onclick="showTab('profile')"><span>👤</span>Profile</button></nav>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.2.0/firebase-app.js";
@@ -154,6 +153,7 @@ async function enterApp(){
   $("eAll").checked=!!me.allZones;zoneBoxes("eZones",me.zones||[]);
   showTab("pickup");
   await loadAll();
+  ensureJsQR();
 }
 onAuthStateChanged(auth,async u=>{
   if(registering)return;
@@ -255,12 +255,12 @@ function sellerGroup(arr){
   const cl=claimOf(o0),mine=cl&&cl.uid===me.uid,other=cl&&!mine;
   let act="";
   if(!cl)act='<button class="mainbtn orange" onclick="claimSeller(\''+uid+'\')">🏃 Main Pickup Ke Liye Ja Raha Hoon</button>';
-  else if(mine)act='<div class="paid">🏃 Aap pickup ke liye ja rahe ho - Seller ko dikh raha hai</div><button class="mainbtn blue" onclick="takeSeller(\''+uid+'\')">🚚 Sab '+arr.length+' Order Pickup Liye - Ship Karo</button><button class="mainbtn red" onclick="releaseSeller(\''+uid+'\')">❌ Nahi Ja Paya - Claim Hatao</button>';
+  else if(mine)act='<div class="paid">🏃 Aap pickup ke liye ja rahe ho - Seller ko dikh raha hai</div><div class="scanhint">📷 Seller ke paas jaakar har packet ka label scan karo. Scan karte hi Ship ho jayega. Bina scan ke Ship nahi hoga.</div><button class="mainbtn blue" onclick="openScan()">📷 Label Scan Karo</button><button class="mainbtn red" onclick="releaseSeller(\''+uid+'\')">❌ Nahi Ja Paya - Claim Hatao</button>';
   else act='<div class="cash">🚚 '+esc(cl.name||"Dusra courier")+' is seller ke pickup ke liye ja raha hai</div>';
-  return '<div class="ocard"><div class="sellerBox"><b>🏪 '+esc(o0.seller||s.name||"Seller")+' - '+arr.length+' Order Pickup</b><p>🏠 '+addr+' '+(s.address?mapLink(s.address+" "+(s.pincode||"")):"")+'</p><p>'+tel(s.mobile||o0.sellerMobile)+'</p></div>'+arr.map(o=>pickupRow(o,mine)).join("")+act+'</div>';
+  return '<div class="ocard"><div class="sellerBox"><b>🏪 '+esc(o0.seller||s.name||"Seller")+' - '+arr.length+' Order Pickup</b><p>🏠 '+addr+' '+(s.address?mapLink(s.address+" "+(s.pincode||"")):"")+'</p><p>'+tel(s.mobile||o0.sellerMobile)+'</p></div>'+arr.map(o=>pickupRow(o)).join("")+act+'</div>';
 }
-function pickupRow(o,showBtn){
-  return '<div class="orow" style="margin-top:8px;border-top:1px dashed #E5E7EB;padding-top:8px">'+thumb(o)+'<div style="flex:1"><b>'+esc(o.productName||"Product")+'</b><p>Size: '+esc(o.size||"")+' • ₹'+esc(o.price)+'</p><p style="font-size:11px;color:#6B7280">Order: '+esc(o.id)+'</p>'+moneyBox(o)+(showBtn?'<button class="mainbtn" style="margin-top:6px;padding:8px;font-size:12px" onclick="takeOrder(\''+o.id+'\')">🚚 Sirf Ye Ship Karo</button>':'')+'</div></div>';
+function pickupRow(o){
+  return '<div class="orow" style="margin-top:8px;border-top:1px dashed #E5E7EB;padding-top:8px">'+thumb(o)+'<div style="flex:1"><b>'+esc(o.productName||"Product")+'</b><p>Size: '+esc(o.size||"")+' • ₹'+esc(o.price)+'</p>'+moneyBox(o)+'<div class="scanhint">📷 Label scan karne par hi Ship hoga</div></div></div>';
 }
 function renderDelivery(){
   const list=orders.filter(o=>o.status==="Shipped"&&o.courierUid===me.uid);
@@ -281,7 +281,8 @@ function renderDone(){
   $("doneList").innerHTML='<div class="box" style="background:#0B3D2E;color:#fff"><p>Total Deliveries: <b>'+list.length+'</b></p><p>COD Cash Collect Kiya: ₹<b>'+cash+'</b></p></div>'+
    (list.length?list.map(o=>'<div class="ocard"><div class="orow">'+thumb(o)+'<div><b>'+esc(o.productName||"Product")+'</b><p>₹'+esc(o.price)+' • '+(o.paymentMethod==="UPI"?"💳 Paid":"💵 COD")+'</p><p>👤 '+esc(o.customerName||"")+'</p></div></div></div>').join(""):'<p class="empty">Abhi koi delivery complete nahi hui.</p>');
 }
-async function shipTxn(id){
+/* Ship sirf QR scan se hota hai (koi manual Ship button nahi hai) */
+async function shipTxn(id,key){
   await runTransaction(db,async t=>{
     const ref=doc(db,"orders",id),sn=await t.get(ref);
     if(!sn.exists())throw new Error("Order nahi mila.");
@@ -289,14 +290,9 @@ async function shipTxn(id){
     if(d.status!=="Accepted")throw new Error("Ye order kisi aur courier ne le liya hai ya abhi accept nahi hua.");
     const cl=claimOf(d);
     if(cl&&cl.uid!==me.uid)throw new Error("Ye order "+(cl.name||"dusre courier")+" ne pickup ke liye claim kiya hai.");
-    t.update(ref,{status:"Shipped",courierUid:me.uid,courierName:me.name,courierMobile:me.mobile,shippedAt:serverTimestamp()});
+    t.update(ref,{status:"Shipped",courierUid:me.uid,courierName:me.name,courierMobile:me.mobile,shippedAt:serverTimestamp(),shippedBy:"qr-scan",scanKey:key});
   });
 }
-window.takeOrder=async function(id){
-  if(!confirm("Is order ko seller se utha liya? Ab Ship ho jayega."))return;
-  try{await shipTxn(id);await loadAll();showTab("delivery")}
-  catch(e){alert(e.message);loadAll()}
-};
 async function claimTxn(id,release){
   await runTransaction(db,async t=>{
     const ref=doc(db,"orders",id),sn=await t.get(ref);
@@ -315,21 +311,12 @@ window.claimSeller=async function(uid){
   for(const o of arr){try{await claimTxn(o.id,false)}catch(e){fail++}}
   await loadAll();
   if(fail)alert(fail+" order ke liye dusre courier ne pehle claim kar liya.");
-  else alert("✅ Seller ko dikh gaya ki aap pickup ke liye aa rahe ho. Seller ke paas jao aur packet scan karo.");
+  else alert("✅ Seller ko dikh gaya ki aap pickup ke liye aa rahe ho. Seller ke paas jao aur har packet ka label scan karo.");
 };
 window.releaseSeller=async function(uid){
   const arr=orders.filter(o=>o.sellerUid===uid&&o.status==="Accepted"&&o.pickupCourierUid===me.uid);
   for(const o of arr){try{await claimTxn(o.id,true)}catch(e){}}
   await loadAll();
-};
-window.takeSeller=async function(uid){
-  const arr=orders.filter(o=>o.sellerUid===uid&&o.status==="Accepted"&&o.labelDone&&inMyZones(o));
-  if(!arr.length)return;
-  if(!confirm("Is seller ke "+arr.length+" order pickup kar liye? Sab Ship ho jayenge."))return;
-  let ok=0,fail=0;
-  for(const o of arr){try{await shipTxn(o.id);ok++}catch(e){fail++}}
-  await loadAll();showTab("delivery");
-  if(fail)alert(ok+" order Ship hue. "+fail+" order kisi aur courier ne le liye.");
 };
 window.deliverOrder=async function(id){
   const o=orders.find(x=>x.id===id);if(!o||o.courierUid!==me.uid)return;
@@ -341,51 +328,103 @@ window.deliverOrder=async function(id){
   }catch(e){alert(e.message)}
 };
 
-/* ===== QR SCAN: label scan karte hi Pickup / Delivery ===== */
-let scanStream=null,scanOn=false;
+/* ===== QR SCAN: iPhone + Android dono me chalta hai =====
+   1) Agar browser me BarcodeDetector hai (Android Chrome) to wahi use hota hai.
+   2) Warna jsQR library 3 alag jagah se try karke load hoti hai. */
+const JSQR_URLS=["https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js","https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js","https://unpkg.com/jsqr@1.4.0/dist/jsQR.js"];
+function loadScript(u){return new Promise((res,rej)=>{const s=document.createElement("script");s.src=u;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+async function ensureJsQR(){
+  if(typeof window.jsQR==="function")return true;
+  for(const u of JSQR_URLS){
+    try{await loadScript(u);if(typeof window.jsQR==="function")return true}catch(e){}
+  }
+  return false;
+}
+let scanStream=null,scanOn=false,scanBusy=false,lastCode="",lastAt=0,scanShipped=0,detector=null;
+function scanMsg(t,ok){const m=$("scanMsg");m.textContent=t;m.style.color=ok===false?"#FCA5A5":(ok?"#86EFAC":"#fff")}
 window.openScan=async function(){
-  if(typeof jsQR==="undefined"){alert("Scanner load nahi hua. Internet check karke page refresh karo.");return}
+  scanShipped=0;scanBusy=false;lastCode="";lastAt=0;
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){alert("Is browser me camera nahi chal raha. Ye link Safari (iPhone) ya Chrome (Android) me kholo, kisi dusre app ke andar nahi.");return}
+  $("scanModal").style.display="flex";scanMsg("⏳ Scanner taiyar ho raha hai...");
+  detector=null;
+  if("BarcodeDetector" in window){try{detector=new BarcodeDetector({formats:["qr_code"]})}catch(e){detector=null}}
+  const ready=detector?true:await ensureJsQR();
+  if(!ready){$("scanModal").style.display="none";alert("Scanner load nahi hua. Internet check karo, page refresh karo aur dobara try karo.");return}
   try{scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}},audio:false})}
-  catch(e){alert("Camera ki permission allow karo.");return}
-  const v=$("scanVideo");v.srcObject=scanStream;
+  catch(e){$("scanModal").style.display="none";alert("Camera ki permission allow karo.\niPhone: Settings → Safari → Camera → Allow.\nAndroid: browser ki Site Settings me Camera allow karo.");return}
+  const v=$("scanVideo");v.setAttribute("playsinline","");v.muted=true;v.srcObject=scanStream;
   try{await v.play()}catch(e){}
-  $("scanModal").style.display="flex";scanOn=true;requestAnimationFrame(scanTick);
+  scanMsg("📷 Packet ke Label ka QR camera ke saamne lao");
+  scanOn=true;requestAnimationFrame(scanTick);
 };
 window.closeScan=function(){
   scanOn=false;
   if(scanStream){scanStream.getTracks().forEach(t=>t.stop());scanStream=null}
   $("scanVideo").srcObject=null;$("scanModal").style.display="none";
+  if(scanShipped>0){scanShipped=0;showTab("delivery")}
 };
-function scanTick(){
+async function scanTick(){
   if(!scanOn)return;
   const v=$("scanVideo");
-  if(v.readyState===v.HAVE_ENOUGH_DATA&&v.videoWidth){
-    const sc=Math.min(1,640/v.videoWidth),w=Math.round(v.videoWidth*sc),h=Math.round(v.videoHeight*sc);
-    const c=$("scanCanvas");c.width=w;c.height=h;
-    const ctx=c.getContext("2d",{willReadFrequently:true});ctx.drawImage(v,0,0,w,h);
-    const img=ctx.getImageData(0,0,w,h);
-    const code=jsQR(img.data,w,h,{inversionAttempts:"dontInvert"});
-    if(code&&code.data&&code.data.indexOf("HB:")===0){closeScan();handleScan(code.data.slice(3));return}
+  if(!scanBusy&&v.readyState>=2&&v.videoWidth){
+    let data="";
+    try{
+      if(detector){
+        const r=await detector.detect(v);
+        if(r&&r.length)data=r[0].rawValue||"";
+      }else if(typeof window.jsQR==="function"){
+        const sc=Math.min(1,640/v.videoWidth),w=Math.round(v.videoWidth*sc),h=Math.round(v.videoHeight*sc);
+        const c=$("scanCanvas");c.width=w;c.height=h;
+        const ctx=c.getContext("2d",{willReadFrequently:true});ctx.drawImage(v,0,0,w,h);
+        const img=ctx.getImageData(0,0,w,h);
+        const code=window.jsQR(img.data,w,h,{inversionAttempts:"attemptBoth"});
+        if(code&&code.data)data=code.data;
+      }
+    }catch(e){
+      if(detector){detector=null;ensureJsQR()}
+    }
+    if(data&&scanOn&&!(data===lastCode&&Date.now()-lastAt<4000)){
+      lastCode=data;lastAt=Date.now();
+      await handleScan(data);
+    }
   }
-  requestAnimationFrame(scanTick);
+  if(scanOn)requestAnimationFrame(scanTick);
 }
-async function handleScan(id){
-  await loadAll();
-  const o=orders.find(x=>x.id===id);
-  if(!o){alert("Ye order nahi mila.");return}
-  if(o.status==="Accepted"){
-    if(!inMyZones(o)&&!confirm("Ye order aapke zone ka nahi hai. Phir bhi pickup karna hai?"))return;
-    await takeOrder(id);
-  }else if(o.status==="Shipped"&&o.courierUid===me.uid){
-    await deliverOrder(id);
-  }else if(o.status==="Shipped"){
-    alert("Ye order "+(o.courierName||"kisi aur courier")+" ke paas hai.");
-  }else if(o.status==="Delivered"){
-    alert("Ye order pehle hi Deliver ho chuka hai.");
-  }else{
-    alert("Ye order abhi pickup ke liye taiyar nahi hai. Status: "+o.status);
+async function handleScan(raw){
+  const parts=String(raw).split(":");
+  if(parts[0]!=="HB"||!parts[1]){scanMsg("❌ Ye Hanli Bzr ka label nahi hai",false);return}
+  const id=parts[1],key=parts[2]||"";
+  scanBusy=true;
+  try{
+    await loadAll();
+    const o=orders.find(x=>x.id===id);
+    if(!o){scanMsg("❌ Ye order nahi mila",false);return}
+    if(o.status==="Accepted"){
+      if(!inMyZones(o)&&!confirm("Ye order aapke zone ka nahi hai. Phir bhi pickup karna hai?"))return;
+      if(!key){scanMsg("❌ Ye purana label hai. Seller se 'Label Dobara Download' karwao.",false);return}
+      await shipTxn(id,key);
+      scanShipped++;
+      try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}
+      scanMsg("✅ Ship ho gaya: "+(o.productName||"Order")+" (total "+scanShipped+"). Agla label scan karo.",true);
+      await loadAll();
+    }else if(o.status==="Shipped"&&o.courierUid===me.uid){
+      closeScan();
+      await deliverOrder(id);
+    }else if(o.status==="Shipped"){
+      scanMsg("❌ Ye order "+(o.courierName||"kisi aur courier")+" ke paas hai",false);
+    }else if(o.status==="Delivered"){
+      scanMsg("❌ Ye order pehle hi Deliver ho chuka hai",false);
+    }else{
+      scanMsg("❌ Ye order abhi pickup ke liye taiyar nahi hai. Status: "+o.status,false);
+    }
+  }catch(e){
+    const em=(e&&e.message)?e.message:"Kuch gadbad hui";
+    if(/permission/i.test(em))scanMsg("❌ Ye label asli nahi hai ya purana hai. Seller se 'Label Dobara Download' karwao.",false);
+    else scanMsg("❌ "+em,false);
+  }finally{
+    scanBusy=false;
   }
 }
-setInterval(()=>{if(me&&me.approved&&document.visibilityState==="visible")loadAll()},60000);
+setInterval(()=>{if(me&&me.approved&&document.visibilityState==="visible"&&!scanOn)loadAll()},60000);
 </script>
 </body></html>
