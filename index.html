@@ -119,9 +119,10 @@ input,select{width:100%;padding:13px;margin:7px 0;border:1px solid #E5E7EB;borde
 <section id="tab-pickup" class="page"><h2 class="title">📦 Pickup - Seller Se Uthao</h2><button class="mainbtn orange" style="width:calc(100% - 16px);margin:8px" onclick="openScan()">📷 Label Scan Karo (Scan se hi Ship hoga)</button><div id="pickupList"></div></section>
 <section id="tab-delivery" class="page"><h2 class="title">🚚 Delivery - Customer Tak Pahunchao</h2><button class="mainbtn orange" style="width:calc(100% - 16px);margin:8px" onclick="openScan()">📷 Label Scan Karo</button><div id="deliveryList"></div></section>
 <section id="tab-done" class="page"><h2 class="title">✅ Meri Deliveries</h2><div id="doneList"></div></section>
+<section id="tab-return" class="page"><h2 class="title">↩️ Return - Maal Wapas Lao</h2><div id="returnList"></div></section>
 <section id="tab-profile" class="page"><h2 class="title">👤 Mera Profile</h2><div class="box"><p id="pfInfo" style="font-size:14px;line-height:1.7"></p><p style="font-size:13px;margin-top:10px"><b>📍 Mere Zones:</b></p><label class="size-check"><input type="checkbox" id="eAll">Sab Zone</label><div id="eZones"></div><button class="mainbtn orange" onclick="saveZones()">Zones Save Karo</button><p id="pfMsg" class="msg"></p><button class="mainbtn red" onclick="logoutCourier()">Logout</button></div></section>
 <div id="scanModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#000;z-index:10010;flex-direction:column;align-items:center;justify-content:center;padding:10px"><video id="scanVideo" playsinline webkit-playsinline muted autoplay style="width:100%;max-height:60vh;object-fit:cover;border-radius:12px"></video><p id="scanMsg" style="color:#fff;margin:12px 8px 4px;font-weight:700;text-align:center;font-size:15px;min-height:42px">📷 Packet ke Label ka QR camera ke saamne lao</p><p style="color:#9CA3AF;font-size:12px;text-align:center;margin:0 8px 8px">Ek ke baad ek sab packet ke label scan karo. Jab ho jaye tab Band Karo dabao.</p><button class="mainbtn red" style="width:90%" onclick="closeScan()">✅ Ho Gaya - Band Karo</button><canvas id="scanCanvas" style="display:none"></canvas></div>
-<nav id="courierNav" class="bottom-nav" style="display:none"><button id="nav-pickup" class="nav-btn active" onclick="showTab('pickup')"><span>📦</span>Pickup</button><button id="nav-delivery" class="nav-btn" onclick="showTab('delivery')"><span>🚚</span>Delivery</button><button id="nav-done" class="nav-btn" onclick="showTab('done')"><span>✅</span>Done</button><button id="nav-profile" class="nav-btn" onclick="showTab('profile')"><span>👤</span>Profile</button></nav>
+<nav id="courierNav" class="bottom-nav" style="display:none"><button id="nav-pickup" class="nav-btn active" onclick="showTab('pickup')"><span>📦</span>Pickup</button><button id="nav-delivery" class="nav-btn" onclick="showTab('delivery')"><span>🚚</span>Delivery</button><button id="nav-done" class="nav-btn" onclick="showTab('done')"><span>✅</span>Done</button><button id="nav-return" class="nav-btn" onclick="showTab('return')"><span>↩️</span>Return</button><button id="nav-profile" class="nav-btn" onclick="showTab('profile')"><span>👤</span>Profile</button></nav>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.2.0/firebase-app.js";
 import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.2.0/firebase-auth.js";
@@ -141,7 +142,7 @@ window.showTab=function(t){
   curTab=t;
   document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
   $("tab-"+t).classList.add("active");
-  ["pickup","delivery","done","profile"].forEach(x=>$("nav-"+x).classList.toggle("active",x===t));
+  ["pickup","delivery","done","return","profile"].forEach(x=>$("nav-"+x).classList.toggle("active",x===t));
   window.scrollTo(0,0);
   if(t!=="profile")renderAll();
 };
@@ -235,7 +236,7 @@ const navLink=o=>"https://www.google.com/maps/dir/?api=1&destination="+encodeURI
 const areaOf=o=>{if(o.customerZone)return String(o.customerZone);const a=String(o.customerAddress||"").toLowerCase();const z=ZONES.find(z=>a.includes(z.toLowerCase().split(" / ")[0]));return z||""};
 function renderAll(){
   if(!me)return;
-  renderPickup();renderDelivery();renderDone();
+  renderPickup();renderDelivery();renderDone();renderReturn();
   syncTracking();
 }
 /* ===== LIVE LOCATION: Shipped order ho to courier ki location customer ko dikhti hai ===== */
@@ -308,10 +309,56 @@ function deliveryCard(o){
 }
 function renderDone(){
   const list=orders.filter(o=>o.status==="Delivered"&&o.courierUid===me.uid);
-  let cash=0;list.forEach(o=>{if(o.paymentMethod!=="UPI")cash+=Number(o.price||0)});
-  $("doneList").innerHTML='<div class="box" style="background:#0B3D2E;color:#fff"><p>Total Deliveries: <b>'+list.length+'</b></p><p>COD Cash Collect Kiya: ₹<b>'+cash+'</b></p></div>'+
+  let cash=0,settled=0;list.forEach(o=>{if(o.paymentMethod!=="UPI"){const p=Number(o.price||0);cash+=p;if(o.cashSettled)settled+=p}});
+  $("doneList").innerHTML='<div class="box" style="background:#0B3D2E;color:#fff"><p>Total Deliveries: <b>'+list.length+'</b></p><p>COD Cash Collect Kiya: ₹<b>'+cash+'</b></p><p>Owner ko de diya: ₹<b>'+settled+'</b></p><p style="color:#FDE68A;font-size:16px">Abhi aapke paas (owner ko dena hai): ₹<b>'+(cash-settled)+'</b></p><p style="font-size:11px;color:#E8D9A0">Cash roz owner ko jama karo. Owner "Cash Mil Gaya" dabayega tab ye ghategi.</p></div>'+
    (list.length?list.map(o=>'<div class="ocard"><div class="orow">'+thumb(o)+'<div><b>'+esc(o.productName||"Product")+'</b><p>₹'+esc(o.price)+' • '+(o.paymentMethod==="UPI"?"💳 Paid":"💵 COD")+'</p><p>👤 '+esc(o.customerName||"")+'</p></div></div></div>').join(""):'<p class="empty">Abhi koi delivery complete nahi hui.</p>');
 }
+
+/* ===== RETURN: customer se maal uthao -> seller ko wapas do (dono taraf code) ===== */
+const inMyCustZone=o=>{if(me.allZones)return true;const z=nz(o.customerZone||"");return !z||(me.zones||[]).map(nz).includes(z)};
+function renderReturn(){
+  const toPick=orders.filter(o=>o.status==="Delivered"&&o.returnStatus==="Requested"&&inMyCustZone(o));
+  const toDrop=orders.filter(o=>o.returnStatus==="PickedUp"&&o.returnCourierUid===me.uid);
+  let h="";
+  if(toDrop.length){
+    h+='<h3 class="title">🏪 Seller Ko Maal Wapas Do ('+toDrop.length+')</h3>'+toDrop.map(o=>{
+      const s=sellerOf(o);
+      return '<div class="ocard"><div class="orow">'+thumb(o)+'<div><b>'+esc(o.productName||"Product")+'</b><p>Size: '+esc(o.size||"")+' • ₹'+esc(o.price)+'</p></div></div>'+
+      '<div class="sellerBox"><b>🏪 '+esc(o.seller||s.name||"Seller")+'</b><p>🏠 '+(s.address?esc(s.address)+(s.pincode?", "+esc(s.pincode):""):"Address nahi diya - Seller ko call karo")+' '+(s.address?mapLink(s.address+" "+(s.pincode||"")):"")+'</p><p>'+tel(s.mobile||o.sellerMobile)+'</p></div>'+
+      '<div class="scanhint">Seller ko maal do. Seller aapko 4 ank ka CODE dega, wo yahan daalo. Code ke bina Return poora nahi hoga.</div>'+
+      '<button class="mainbtn green" onclick="returnHandover(\''+o.id+'\')">🏪 Seller Ko Maal Diya - Code Daalo</button></div>';
+    }).join("");
+  }
+  if(toPick.length){
+    h+='<h3 class="title">📦 Customer Se Maal Uthao ('+toPick.length+')</h3>'+toPick.map(o=>
+      '<div class="ocard"><div class="orow">'+thumb(o)+'<div><b>'+esc(o.productName||"Product")+'</b><p>Size: '+esc(o.size||"")+' • ₹'+esc(o.price)+'</p><p style="font-size:12px;color:#92400E">Wajah: '+esc(o.returnReason||"-")+'</p></div></div>'+
+      '<div class="custBox"><b>👤 '+esc(o.customerName||"")+'</b>'+(areaOf(o)?'<p>📍 Area: <b>'+esc(areaOf(o))+'</b></p>':'')+'<p>🏠 '+esc(o.customerAddress||"")+'</p><p>'+tel(o.customerPhone)+'</p><a class="navbtn" target="_blank" href="'+navLink(o)+'">🧭 Google Maps Me Rasta Dekho</a></div>'+
+      '<div class="scanhint">Maal check karo (original haalat, pack). Customer se 4 ank ka RETURN CODE lo aur yahan daalo. Code ke bina maal mat uthao.</div>'+
+      '<button class="mainbtn blue" onclick="returnPickup(\''+o.id+'\')">📦 Customer Se Maal Liya - Code Daalo</button></div>').join("");
+  }
+  $("returnList").innerHTML=h||'<p class="empty">Abhi koi return pickup nahi hai.</p>';
+  const n=toPick.length+toDrop.length;
+  $("nav-return").innerHTML='<span>↩️</span>Return'+(n?' ('+n+')':"");
+}
+const askCode=t=>{const v=(prompt(t,"")||"").trim();return /^[0-9]{4}$/.test(v)?v:null};
+window.returnPickup=async function(id){
+  const o=orders.find(x=>x.id===id);if(!o)return;
+  const code=askCode("🔐 Customer se 4 ank ka RETURN CODE lo aur yahan likho:");
+  if(!code){alert("4 ank ka Return Code daalo. Code customer ke 'My Orders' me dikhta hai.");return}
+  try{
+    await updateDoc(doc(db,"orders",id),{returnStatus:"PickedUp",returnCourierUid:me.uid,returnCourierName:me.name,returnPickedAt:Date.now(),returnPickupCode:code});
+    await loadAll();alert("✅ Maal le liya. Ab ise seller ko wapas pahuncha do.");
+  }catch(e){alert(/permission/i.test(e.message||"")?"❌ Return Code galat hai. Customer se sahi code lekar dobara try karo.":e.message);loadAll()}
+};
+window.returnHandover=async function(id){
+  const o=orders.find(x=>x.id===id);if(!o||o.returnCourierUid!==me.uid)return;
+  const code=askCode("🔐 Seller se 4 ank ka CODE lo aur yahan likho:");
+  if(!code){alert("4 ank ka Seller Code daalo. Seller ke panel me 'Return' hisse me dikhta hai.");return}
+  try{
+    await updateDoc(doc(db,"orders",id),{returnStatus:"Returned",returnedAt:Date.now(),returnHandoverCode:code});
+    await loadAll();alert("✅ Return poora hua. Shukriya!");
+  }catch(e){alert(/permission/i.test(e.message||"")?"❌ Seller Code galat hai. Seller se sahi code lekar dobara try karo.":e.message);loadAll()}
+};
 /* Ship sirf QR scan se hota hai (koi manual Ship button nahi hai) */
 async function shipTxn(id,key){
   await runTransaction(db,async t=>{
