@@ -304,7 +304,7 @@ function deliveryCard(o){
   '<div class="custBox"><b>👤 '+esc(o.customerName||"")+'</b>'+(areaOf(o)?'<p>📍 Area: <b>'+esc(areaOf(o))+'</b></p>':'')+'<p>🏠 '+esc(o.customerAddress||"")+'</p><p>'+tel(o.customerPhone)+'</p><a class="navbtn" target="_blank" href="'+navLink(o)+'">🧭 Google Maps Me Rasta Dekho</a>'+(geoOk(o)?'<p style="font-size:11px;color:#065F46">✅ Customer ki exact location mili hai</p>':'<p style="font-size:11px;color:#92400E">⚠️ Exact location nahi hai, address se search hoga. Customer ko call karke confirm karo.</p>')+'</div>'+
   moneyBox(o)+
   '<p style="font-size:12px;color:#6B7280;margin-top:6px">Pickup tha: '+esc(o.seller||s.name||"")+'</p>'+
-  '<button class="mainbtn green" onclick="deliverOrder(\''+o.id+'\')">✅ Customer Ko Deliver Ho Gaya</button></div>';
+  '<button class="mainbtn green" onclick="deliverOrder(\''+o.id+'\')">🔐 Delivery Code Lekar Deliver Karo</button></div>';
 }
 function renderDone(){
   const list=orders.filter(o=>o.status==="Delivered"&&o.courierUid===me.uid);
@@ -354,10 +354,16 @@ window.deliverOrder=async function(id){
   const msg=o.paymentMethod==="UPI"?"Customer ko order de diya?":"Customer ko order de diya aur ₹"+o.price+" cash le liya?";
   if(!confirm(msg))return;
   try{
-    await updateDoc(doc(db,"orders",id),{status:"Delivered",deliveredAt:serverTimestamp(),cashCollected:o.paymentMethod!=="UPI"});
+    const upd={status:"Delivered",deliveredAt:serverTimestamp(),cashCollected:o.paymentMethod!=="UPI"};
+    if(o.otpRequired===true){
+      const code=(prompt("🔐 Customer se 4 ank ka DELIVERY CODE lo aur yahan likho:","")||"").trim();
+      if(!/^[0-9]{4,6}$/.test(code)){alert("4 ank ka Delivery Code daalo. Ye code customer ke 'My Orders' me dikhta hai. Code ke bina Deliver nahi hoga.");return}
+      upd.otpCode=code;
+    }
+    await updateDoc(doc(db,"orders",id),upd);
     try{await deleteDoc(doc(db,"orderTrack",id))}catch(e){}
     await loadAll();showTab("done");
-  }catch(e){alert(e.message)}
+  }catch(e){alert(/permission/i.test(e.message||"")?"❌ Delivery Code galat hai. Customer se sahi code lekar dobara try karo.":e.message)}
 };
 
 /* ===== QR SCAN: iPhone + Android dono me chalta hai =====
